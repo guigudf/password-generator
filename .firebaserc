@@ -1,0 +1,9 @@
+{
+  "projects": {
+    "default": "passwordgeneratorprod",
+    "prod": "password-generator-prod-5e994",
+    "production": "passwordgeneratorprod"
+  },
+  "targets": {},
+  "etags": {}
+}

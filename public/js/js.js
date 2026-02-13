@@ -90,7 +90,7 @@ const copyInfo = document.querySelector(".result__info.right");
 // Text appear after copy button is clicked
 const copiedInfo = document.querySelector(".result__info.left");
 
-// if this variable is trye only then the copyBtn will appear, i.e. when the user first click generate the copyBth will interact.
+// if this variable is true only then the copyBtn will appear, i.e. when the user first click generate the copyBth will interact.
 let generatedPassword = false;
 
 // Update Css Props of the COPY button
@@ -159,20 +159,20 @@ generateBtn.addEventListener("click", () => {
 // Function responsible to generate password and then returning it.
 function generatePassword(length, lower, upper, number, symbol) {
     let generatedPassword = "";
-    const typesCount = lower + upper + number + symbol;
-    const typesArr = [{ lower }, { upper }, { number }, { symbol }].filter(item => Object.values(item)[0]);
-    if (typesCount === 0) {
-        return "";
-    }
+    const typesArr = [];
+    if (lower) typesArr.push("lower");
+    if (upper) typesArr.push("upper");
+    if (number) typesArr.push("number");
+    if (symbol) typesArr.push("symbol");
+
+    if (typesArr.length === 0) return "";
+
     for (let i = 0; i < length; i++) {
-        typesArr.forEach(type => {
-            const funcName = Object.keys(type)[0];
-            generatedPassword += randomFunc[funcName]();
-        });
+        const funcName = typesArr[Math.floor(Math.random() * typesArr.length)];
+        generatedPassword += randomFunc[funcName]();
     }
-    return generatedPassword.slice(0, length)
-        .split('').sort(() => Math.random() - 0.5)
-        .join('');
+
+    return generatedPassword;
 }
 
 // function that handles the checkboxes state, so at least one needs to be selected. The last checkbox will be disabled.
